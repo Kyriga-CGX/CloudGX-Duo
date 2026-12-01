@@ -44,7 +44,7 @@ Lo switch e la scelta dell agent in sessione, non un flag globale: i due modi co
 ```
 
 3. Tastino del server, due vie:
-   - **Dentro l app**: `/cloudgx` (anche da palette, Ctrl+P). Chiede lo stato al server; se spento lo avvia via RPC e mostra l esito in un toast. Richiede il plugin qui sotto.
+   - **Dentro l app**: `/cloudgx` mostra lo stato dei modelli locali; `/cloudgx-image` spegne il coder e avvia ComfyUI. Entrambi in palette (Ctrl+P). Richiede il plugin qui sotto.
    - **Fuori dall app**: `Start-CloudGX.ps1` o il collegamento "CloudGX Server" sul Desktop. Se la 8081 non risponde avvia il GGUF v4 (128k, KV q4, slot singolo), altrimenti apre la chat.
 
 ### Plugin cloudgx
@@ -91,3 +91,15 @@ D:\CloudGX-Duo\Switch-GPU.ps1 -To status
 
 Regola operativa: chi produce il token adesso ha la GPU. Non si lancia una generazione mentre il coder sta servendo una sessione, e non si tiene ComfyUI su mentre si scrive codice col locale.
 
+
+
+## Suite di valutazione del modello
+
+`D:\finetune_test\eval\` contiene dieci casi fissi (identita, Unity, coding, ragionamento, onesta, lingua) con verifiche meccaniche: `must_contain` e `must_not_contain`.
+
+```powershell
+# con il coder attivo su :8081
+python D:\finetune_test\eval\run_eval.py
+```
+
+Esce 0 solo se tutti i casi passano; scrive `risultato.json` con estratto delle risposte e tempi. Serve a giudicare un training in due minuti invece che a occhio, e a confrontare due versioni sullo stesso set.

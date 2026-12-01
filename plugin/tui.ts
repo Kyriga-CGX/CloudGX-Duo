@@ -10,7 +10,7 @@ export default Plugin.define({
       commands: [
         {
           id: "cloudgx.server",
-          title: "CloudGX: accendi o controlla il server locale",
+          title: "CloudGX: stato dei modelli locali",
           group: "CloudGX",
           palette: true,
           slash: { name: "cloudgx", aliases: ["gx"], arguments: false },
@@ -19,26 +19,42 @@ export default Plugin.define({
             try {
               const rpc = context.client.rpc(CloudGX)
               const now = await rpc.status({})
-              if (now.running) {
-                context.ui.toast.show({
-                  title: "CloudGX",
-                  message: "Server gia attivo su :8081 (v4, 128k, KV q4).",
-                  variant: "success",
-                  duration: 4000,
-                })
-                return
-              }
               context.ui.toast.show({
                 title: "CloudGX",
-                message: "Server spento: lo avvio, servono fino a 3 minuti.",
+                message: now.detail,
+                variant: now.running ? "success" : "warning",
+                duration: 4500,
+              })
+            } catch (error) {
+              context.ui.toast.show({
+                title: "CloudGX",
+                message: `Errore: ${error instanceof Error ? error.message : String(error)}`,
+                variant: "error",
+                duration: 6000,
+              })
+            }
+          },
+        },
+        {
+          id: "cloudgx.image",
+          title: "CloudGX: passa alle immagini (spegne il coder)",
+          group: "CloudGX",
+          palette: true,
+          slash: { name: "cloudgx-image", aliases: ["gxi"], arguments: false },
+          run: async () => {
+            try {
+              const rpc = context.client.rpc(CloudGX)
+              context.ui.toast.show({
+                title: "CloudGX",
+                message: "Spengo il coder e avvio ComfyUI. Un minuto.",
                 variant: "info",
                 duration: 4000,
               })
-              const started = await rpc.start({})
+              const res = await rpc.image({})
               context.ui.toast.show({
                 title: "CloudGX",
-                message: started.detail,
-                variant: started.running ? "success" : "warning",
+                message: res.detail,
+                variant: res.running ? "success" : "warning",
                 duration: 6000,
               })
             } catch (error) {

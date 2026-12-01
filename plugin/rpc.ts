@@ -21,6 +21,10 @@ export const CloudGX = Rpc.define({
       input: { type: "object", additionalProperties: false },
       output: Result,
     },
+    image: {
+      input: { type: "object", additionalProperties: false },
+      output: Result,
+    },
   },
   events: {},
 })
