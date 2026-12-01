@@ -43,7 +43,19 @@ Lo switch e la scelta dell agent in sessione, non un flag globale: i due modi co
 }
 ```
 
-3. Tastino del server: `Start-CloudGX.ps1` (o il collegamento "CloudGX Server" sul Desktop). Se la 8081 non risponde, avvia il GGUF v4 con 128k, KV q4, slot singolo; se e gia su apre la chat.
+3. Tastino del server, due vie:
+   - **Dentro l app**: `/cloudgx` (anche da palette, Ctrl+P). Chiede lo stato al server; se spento lo avvia via RPC e mostra l esito in un toast. Richiede il plugin qui sotto.
+   - **Fuori dall app**: `Start-CloudGX.ps1` o il collegamento "CloudGX Server" sul Desktop. Se la 8081 non risponde avvia il GGUF v4 (128k, KV q4, slot singolo), altrimenti apre la chat.
+
+### Plugin cloudgx
+
+Copia `plugin/` in `~/.config/opencode/plugins/cloudgx/` (tre file: `rpc.ts`, `index.ts`, `tui.ts`).
+
+- `rpc.ts` dichiara i metodi `status` e `start`.
+- `index.ts` (server) li implementa e lancia `llama-server` con `spawn` in modalita detached.
+- `tui.ts` registra il comando `/cloudgx` nella palette e negli slash command.
+
+La parte TUI si carica solo aprendo l interfaccia, non nel servizio headless: se il comando non compare, riapri opencode.
 
 ## Errore noto e causa
 
