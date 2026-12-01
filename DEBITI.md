@@ -13,3 +13,7 @@ Fonte: arXiv 2603.03406, Review Beats Planning (coder 14B + reasoner 32B, 4-bit,
 - Gate affidabile = esecuzione (test), non confidence del modello (FrugalGPT: falsi positivi sul difficile).
 Conseguenza applicata: il codice lo scrive sempre il locale; il cloud non pianifica prima, revisiona dopo; brief con firma, casi limite, comando di verifica; almeno un retry.
 
+## 2026-12-01 — tecnica adottata
+- **Mutua esclusione GPU**: coder e immagini non convivono. `Switch-GPU.ps1 -To image|coder|status`.
+- Evidenza: stessa immagine 55s con VRAM libera contro >40 min con llama-server acceso.
+- Vale per ogni programma pesante futuro (mesh, video, upscale): prima si spegne l'altro.

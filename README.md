@@ -64,3 +64,30 @@ La parte TUI si carica solo aprendo l interfaccia, non nel servizio headless: se
 ## Regola d oro
 
 Il locale scrive e verifica. L orchestratore revisiona e chiude. Nessun lavoro finito senza evidenza.
+
+## Un solo modello per volta (VRAM contesa)
+
+Su 20 GB non convivono il coder (17,3 GB) e un modello di immagini (~9 GB). Se restano accesi insieme, quello di immagini lavora fuori dalla VRAM e crolla.
+
+Misurato il 2026-12-01 con Qwen-Image 2.1 Q4, 768x768, 12 step:
+
+| Stato | Tempo per immagine |
+|---|---|
+| llama-server acceso insieme | oltre 40 minuti (mai finita) |
+| llama-server spento | **55 secondi** |
+
+Lo switch:
+
+```powershell
+# modalita immagine: spegne il coder, avvia ComfyUI
+D:\CloudGX-Duo\Switch-GPU.ps1 -To image
+
+# modalita coder: spegne ComfyUI, avvia llama-server
+D:\CloudGX-Duo\Switch-GPU.ps1 -To coder
+
+# cosa gira adesso, e quanta VRAM resta
+D:\CloudGX-Duo\Switch-GPU.ps1 -To status
+```
+
+Regola operativa: chi produce il token adesso ha la GPU. Non si lancia una generazione mentre il coder sta servendo una sessione, e non si tiene ComfyUI su mentre si scrive codice col locale.
+
