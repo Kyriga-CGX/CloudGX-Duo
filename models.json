@@ -1,0 +1,50 @@
+{
+  "port": 8081,
+  "default": "coder",
+  "modelli": [
+    {
+      "id": "coder",
+      "nome": "CloudGX Coder 30B-A3B v4",
+      "gguf": "D:\\LLM uncensured\\CloudGX-Coder-30B-A3B_gguf\\CloudGX-Coder-30B-A3B-v4-Q4_K_M.gguf",
+      "ctx": 131072,
+      "kv": "q4_0",
+      "vram_gb": 17.3,
+      "mestiere": "codice di gioco, Unity, feature complete con build e test. Il default.",
+      "quando": "task di codice veri, quando serve capire il progetto e scrivere piu file",
+      "attivo": true
+    },
+    {
+      "id": "coder-lite",
+      "nome": "Qwen3.8 9B heretic",
+      "gguf": "D:\\LLM uncensured\\Qwen3.8-9B-heretic\\Qwen3.8-9B-heretic-uncensored.Q4_K_M.gguf",
+      "ctx": 65536,
+      "kv": "q4_0",
+      "vram_gb": 5.2,
+      "mestiere": "risposte rapide, refactor piccoli, rinominare, spiegare un file",
+      "quando": "task brevi dove il 30B sarebbe sprecato; risposta attesa in pochi secondi",
+      "attivo": true
+    },
+    {
+      "id": "reasoner",
+      "nome": "Qwen3.8 27B abliterated",
+      "gguf": "D:\\LLM uncensured\\Qwen3.8-27B-abliterated\\Huihui-Qwen3.8-27B-abliterated-UD-Q4_K_XL.gguf",
+      "ctx": 32768,
+      "kv": "q4_0",
+      "vram_gb": 16.2,
+      "mestiere": "ragionamento denso, architettura, analisi lunga, decisioni",
+      "quando": "progettare prima di scrivere, o capire perche qualcosa non torna",
+      "attivo": false
+    },
+    {
+      "id": "coder390",
+      "nome": "Qwen3.8 27B Coder390 (IQ3_S)",
+      "gguf": "D:\\LLM uncensured\\Qwen3.8-27B-Coder390-abliterated\\Huihui-Qwen3.8-27B-Coder390-EfficientThink-abliterated-IQ3_S.gguf",
+      "ctx": 65536,
+      "kv": "q4_0",
+      "vram_gb": 11.3,
+      "mestiere": "secondo coder, utile quando il primo sbaglia: visione diversa",
+      "quando": "retry su un task che il coder ha gia fallito",
+      "attivo": false
+    }
+  ]
+}
