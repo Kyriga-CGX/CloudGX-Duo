@@ -11,7 +11,8 @@
       "vram_gb": 17.3,
       "mestiere": "codice di gioco, Unity, feature complete con build e test. Il default.",
       "quando": "task di codice veri, quando serve capire il progetto e scrivere piu file",
-      "attivo": true
+      "attivo": true,
+      "tipo": "llm"
     },
     {
       "id": "coder-lite",
@@ -22,7 +23,8 @@
       "vram_gb": 5.2,
       "mestiere": "risposte rapide, refactor piccoli, rinominare, spiegare un file",
       "quando": "task brevi dove il 30B sarebbe sprecato; risposta attesa in pochi secondi",
-      "attivo": true
+      "attivo": true,
+      "tipo": "llm"
     },
     {
       "id": "reasoner",
@@ -33,7 +35,8 @@
       "vram_gb": 16.2,
       "mestiere": "ragionamento denso, architettura, analisi lunga, decisioni",
       "quando": "progettare prima di scrivere, o capire perche qualcosa non torna",
-      "attivo": false
+      "attivo": false,
+      "tipo": "llm"
     },
     {
       "id": "coder390",
@@ -44,7 +47,49 @@
       "vram_gb": 11.3,
       "mestiere": "secondo coder, utile quando il primo sbaglia: visione diversa",
       "quando": "retry su un task che il coder ha gia fallito",
-      "attivo": false
+      "attivo": false,
+      "tipo": "llm"
+    },
+    {
+      "id": "trellis",
+      "tipo": "mesh",
+      "nome": "TRELLIS image-large",
+      "percorso": "D:\\LLM uncensured\\Parco\\trellis",
+      "vram_gb": 16.0,
+      "mestiere": "immagine -> mesh con texture, qualita alta",
+      "quando": "asset finale da un concept gia approvato",
+      "attivo": true,
+      "nota": "runtime ufficiale, non ComfyUI: estensioni CUDA da verificare su ROCm"
+    },
+    {
+      "id": "triposr",
+      "tipo": "mesh",
+      "nome": "TripoSR",
+      "percorso": "D:\\LLM uncensured\\Parco\\triposr",
+      "vram_gb": 6.0,
+      "mestiere": "immagine -> mesh veloce, bozza low-poly",
+      "quando": "blockout in secondi prima di spendere TRELLIS",
+      "attivo": true
+    },
+    {
+      "id": "stable-audio",
+      "tipo": "audio",
+      "nome": "Stable Audio Open 1.0",
+      "percorso": "D:\\LLM uncensured\\Parco\\audio",
+      "vram_gb": 6.0,
+      "mestiere": "effetti sonori, loop, ambienti da prompt",
+      "quando": "serve un suono e non hai un registratore",
+      "attivo": true
+    },
+    {
+      "id": "piper-it",
+      "tipo": "tts",
+      "nome": "Piper voce italiana (paola)",
+      "percorso": "D:\\LLM uncensured\\Parco\\piper\\it\\it_IT\\paola\\medium\\it_IT-paola-medium.onnx",
+      "vram_gb": 0.0,
+      "mestiere": "voci NPC in italiano, gira su CPU",
+      "quando": "battute e bark, nessun impatto sulla GPU",
+      "attivo": true
     }
   ]
 }

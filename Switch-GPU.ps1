@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('image', 'coder', 'status')]
+  [ValidateSet('image', 'coder', 'mesh', 'audio', 'status')]
   [string]$To
 )
 
@@ -69,6 +69,19 @@ switch ($To) {
   'image' {
     Stop-Llama
     Write-Host (Start-Comfy)
+    Show-Status
+  }
+  'mesh' {
+    Stop-Llama
+    Write-Host (Start-Comfy)
+    Write-Host "Modo MESH: il coder e spento, ComfyUI pronto per TRELLIS/TripoSR."
+    Show-Status
+  }
+  'audio' {
+    Stop-Llama
+    Write-Host (Start-Comfy)
+    Write-Host "Modo AUDIO: il coder e spento, ComfyUI pronto per Stable Audio."
+    Write-Host "Piper (voci) non usa la GPU: resta disponibile anche in modo coder."
     Show-Status
   }
   'coder' {
