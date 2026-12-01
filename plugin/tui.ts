@@ -67,6 +67,24 @@ export default Plugin.define({
             }
           },
         },
+        {
+          id: "cloudgx.agents",
+          title: "Agenti: scegli singolo o duo",
+          group: "CloudGX",
+          palette: true,
+          slash: { name: "duo", aliases: ["agenti"], arguments: false },
+          suggested: true,
+          run: async () => {
+            context.ui.toast.show({
+              title: "Singolo o duo",
+              message:
+                "Shift+Tab cambia agent: build = un modello, duo = Muse + CloudGX locale. Il modello della sessione resta quello scelto: per il duo vero usa Muse come main.",
+              variant: "info",
+              duration: 8000,
+            });
+            context.keymap.dispatch("agent.list");
+          },
+        },
       ],
     }))
   },
