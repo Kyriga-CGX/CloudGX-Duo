@@ -1,25 +1,54 @@
-﻿# CloudGX Duo — orchestrazione a due modelli
+﻿# CloudGX Duo
 
-Main (cloud, es. Muse Spark) ragiona e orchestra, CloudGX locale scrive codice e verifica.
+Orchestrazione a due modelli: un main cloud ragiona e revisiona, CloudGX locale scrive codice e verifica.
 
-## Le due modalita
+## Come funziona
 
-- **Singolo**: usa l agent che vuoi col modello cloud. Niente cambia.
-- **Duo**: seleziona l agent `duo`. Lui non scrive codice: smista tutto al subagent `cloudgx-coder` (fissato sul locale), poi revisiona con build e test veri prima di chiudere.
+| Ruolo | Modello | Fa cosa |
+|---|---|---|
+| Orchestratore | main della sessione (es. Muse Spark 1.3) | routing, brief, revisione diff, gate finale |
+| Operaio | `cloudgx/cloudgx-coder` (locale, 30B-A3B Q4) | scrive codice, esegue build/test, riporta output reale |
 
-Lo switch e la scelta dell agent in sessione, non un flag globale: i due modi convivono.
+L orchestratore non scrive codice: dispatcha il subagent `cloudgx-coder`, poi legge il diff e pretende evidenza di build/test. Se la verifica fallisce rimanda indietro con feedback puntuale; solo con verde dichiara finito.
 
-## Pezzi
+## Due modalita, uno switch
 
-- `duo-agent.md` — profilo orchestratore (va in `~/.config/opencode/agents/duo.md`)
-- `cloudgx-coder.md` — profilo operaio locale (va in `~/.config/opencode/agents/cloudgx-coder.md`)
-- provider `cloudgx` in opencode.json: OpenAI-compatible verso `http://127.0.0.1:8081/v1`, capabilities tools attive, limite 131072/8192
-- `Start-CloudGX.ps1` — il tastino: se il server e giu lo avvia (Q4_K_M, 128k, KV q4, slot singolo), se e su apre la chat
+- **Singola**: agent `build` o `plan`, modello cloud. Il locale resta spento. Nulla cambia rispetto a prima.
+- **Duo**: agent `duo`, che fissa il subagent sul modello locale.
 
-## Server locale
+Lo switch e la scelta dell agent in sessione, non un flag globale: i due modi convivono, e tutti gli intenti dell orchestrazione mind (costruire, design-ui, fixare, esplorare, decidere, rilasciare, scrivere, manutenere) restano validi in entrambi.
 
-Doppio click su "CloudGX Server" sul Desktop, oppure `Start-CloudGX.ps1`. Se la 8081 non risponde, lo script avvia il GGUF v4 e aspetta il pronto.
+## Installazione
+
+1. Copia i profili agent:
+   - `duo-agent.md` in `~/.config/opencode/agents/duo.md`
+   - `cloudgx-coder.md` in `~/.config/opencode/agents/cloudgx-coder.md`
+2. Provider nel config (`providers`, formato V2):
+
+```jsonc
+"providers": {
+  "cloudgx": {
+    "name": "CloudGX locale",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": { "baseURL": "http://127.0.0.1:8081/v1", "apiKey": "local" },
+    "models": {
+      "cloudgx-coder": {
+        "name": "CloudGX-Coder v4 (Q4_K_M, 128k KV-q4)",
+        "modelID": "cloudgx-coder",
+        "capabilities": { "tools": true, "input": ["text"], "output": ["text"] },
+        "limit": { "context": 131072, "output": 8192 }
+      }
+    }
+  }
+}
+```
+
+3. Tastino del server: `Start-CloudGX.ps1` (o il collegamento "CloudGX Server" sul Desktop). Se la 8081 non risponde, avvia il GGUF v4 con 128k, KV q4, slot singolo; se e gia su apre la chat.
+
+## Errore noto e causa
+
+`The request contains invalid parameters` da opencode significa che il provider e dichiarato due volte: una voce V1 in `provider` (senza `capabilities.tools`) e una V2 in `providers`. Tieni solo la V2. Verificato: con il duplicato rimosso il modello risponde e usa i tool.
 
 ## Regola d oro
 
-Il locale scrive e verifica (build/test con output reale). L orchestratore revisiona e chiude. Mai lavoro finito senza evidenza.
+Il locale scrive e verifica. L orchestratore revisiona e chiude. Nessun lavoro finito senza evidenza.
