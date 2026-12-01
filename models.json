@@ -69,7 +69,8 @@
       "vram_gb": 6.0,
       "mestiere": "immagine -> mesh veloce, bozza low-poly",
       "quando": "blockout in secondi prima di spendere TRELLIS",
-      "attivo": true
+      "attivo": true,
+      "nota": "su ROCm richiede shim torchmcubes (PyMCubes) e stub rembg; 512 = 170k vertici in 29s, 8,2 GB. Decimare prima di importare."
     },
     {
       "id": "stable-audio",
@@ -79,17 +80,22 @@
       "vram_gb": 6.0,
       "mestiere": "effetti sonori, loop, ambienti da prompt",
       "quando": "serve un suono e non hai un registratore",
-      "attivo": true
+      "attivo": true,
+      "nota": "serve t5-base.safetensors come text encoder; cfg 4.98, dpmpp_3m_sde_gpu, 50 step. Loop 10s in ~3s."
     },
     {
       "id": "piper-it",
       "tipo": "tts",
-      "nome": "Piper voce italiana (paola)",
+      "nome": "Piper TTS (voci locali, CPU)",
       "percorso": "D:\\LLM uncensured\\Parco\\piper\\it\\it_IT\\paola\\medium\\it_IT-paola-medium.onnx",
       "vram_gb": 0.0,
-      "mestiere": "voci NPC in italiano, gira su CPU",
-      "quando": "battute e bark, nessun impatto sulla GPU",
-      "attivo": true
+      "mestiere": "voci NPC e dialoghi brevi, in italiano o inglese, senza toccare la GPU",
+      "quando": "battute di personaggi, annunci, tutorial parlati",
+      "attivo": true,
+      "exe": "D:\\LLM uncensured\\Parco\\piper\\bin\\piper\\piper.exe",
+      "voce_it": "D:\\LLM uncensured\\Parco\\piper\\it\\it_IT\\riccardo\\x_low\\it_IT-riccardo-x_low.onnx",
+      "voce_en": "D:\\LLM uncensured\\Parco\\piper\\en\\en_US\\lessac\\medium\\en_US-lessac-medium.onnx",
+      "nota": "voce paola incompatibile con la build 2023.11.14 (errore fonema aɪ); riccardo ok. RTF ~0,03."
     }
   ]
 }
